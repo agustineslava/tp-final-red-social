@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../../config/firebase';
+import { obtenerMensajeError } from '../erroresFirebase';
 import { validarLogin } from '../validaciones';
 import { estilos } from './styles';
 
@@ -10,8 +13,17 @@ export default function LoginScreen({ navigation }) {
   const [contrasena, setContrasena] = useState('');
   const [error, setError] = useState('');
 
-  const manejarIngreso = () => {
-    setError(validarLogin(email, contrasena));
+  const manejarIngreso = async () => {
+    const errorValidacion = validarLogin(email, contrasena);
+    setError(errorValidacion);
+    if (errorValidacion) return;
+
+    try {
+      // Si sale bien, AppNavigator detecta la sesión y muestra el Home
+      await signInWithEmailAndPassword(auth, email.trim(), contrasena);
+    } catch (errorFirebase) {
+      setError(obtenerMensajeError(errorFirebase.code));
+    }
   };
 
   return (

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { auth } from '../../../config/firebase';
+import { obtenerMensajeError } from '../erroresFirebase';
 import { validarRegistro } from '../validaciones';
 import { estilos } from './styles';
 
@@ -11,8 +14,18 @@ export default function RegisterScreen({ navigation }) {
   const [nombreUsuario, setNombreUsuario] = useState('');
   const [error, setError] = useState('');
 
-  const manejarRegistro = () => {
-    setError(validarRegistro(email, contrasena, nombreUsuario));
+  const manejarRegistro = async () => {
+    const errorValidacion = validarRegistro(email, contrasena, nombreUsuario);
+    setError(errorValidacion);
+    if (errorValidacion) return;
+
+    try {
+      const credencial = await createUserWithEmailAndPassword(auth, email.trim(), contrasena);
+      // Firebase crea la cuenta sin nombre, así que se guarda en un segundo paso
+      await updateProfile(credencial.user, { displayName: nombreUsuario.trim() });
+    } catch (errorFirebase) {
+      setError(obtenerMensajeError(errorFirebase.code));
+    }
   };
 
   return (
