@@ -1,14 +1,75 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { estilos } from './styles';
 
 export default function RegisterScreen({ navigation }) {
+  const [email, setEmail] = useState('');
+  const [contrasena, setContrasena] = useState('');
+  // El nombre de usuario es solo para mostrar: se ingresa con el correo
+  const [nombreUsuario, setNombreUsuario] = useState('');
+
   return (
-    <View style={estilos.contenedor}>
-      <Text style={estilos.titulo}>Registro</Text>
-      <Text style={estilos.subtitulo}>Pantalla en construcción</Text>
-      <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-        <Text style={estilos.enlace}>Ya tengo una cuenta</Text>
-      </TouchableOpacity>
-    </View>
+    <SafeAreaView style={estilos.contenedor}>
+      <KeyboardAvoidingView
+        style={estilos.contenedor}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        {/* Permite desplazarse si el teclado tapa parte del formulario */}
+        <ScrollView
+          contentContainerStyle={estilos.formulario}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={estilos.titulo}>Creá tu cuenta en Red Social</Text>
+          <Text style={estilos.subtitulo}>Compartí fotos y mirá las de tus amigos.</Text>
+
+          <Text style={estilos.etiqueta}>Correo electrónico</Text>
+          <TextInput
+            style={estilos.input}
+            placeholder="Correo electrónico"
+            placeholderTextColor="#8E8E8E"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+
+          <Text style={estilos.etiqueta}>Contraseña</Text>
+          <TextInput
+            style={estilos.input}
+            placeholder="Contraseña"
+            placeholderTextColor="#8E8E8E"
+            value={contrasena}
+            onChangeText={setContrasena}
+            secureTextEntry
+            autoCapitalize="none"
+          />
+
+          <Text style={estilos.etiqueta}>Nombre de usuario</Text>
+          <TextInput
+            style={estilos.input}
+            placeholder="Nombre de usuario"
+            placeholderTextColor="#8E8E8E"
+            value={nombreUsuario}
+            onChangeText={setNombreUsuario}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+
+          {/* Todavía no hace nada: se conecta con Firebase más adelante */}
+          <TouchableOpacity style={estilos.boton}>
+            <Text style={estilos.textoBoton}>Registrarte</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={estilos.botonSecundario}
+            onPress={() => navigation.navigate('Login')}
+          >
+            <Text style={estilos.textoBotonSecundario}>Ya tengo una cuenta</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
