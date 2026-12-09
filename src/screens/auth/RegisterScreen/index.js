@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { validarRegistro } from '../validaciones';
 import { estilos } from './styles';
 
 export default function RegisterScreen({ navigation }) {
@@ -8,6 +9,11 @@ export default function RegisterScreen({ navigation }) {
   const [contrasena, setContrasena] = useState('');
   // El nombre de usuario es solo para mostrar: se ingresa con el correo
   const [nombreUsuario, setNombreUsuario] = useState('');
+  const [error, setError] = useState('');
+
+  const manejarRegistro = () => {
+    setError(validarRegistro(email, contrasena, nombreUsuario));
+  };
 
   return (
     <SafeAreaView style={estilos.contenedor}>
@@ -57,8 +63,9 @@ export default function RegisterScreen({ navigation }) {
             autoCorrect={false}
           />
 
-          {/* Todavía no hace nada: se conecta con Firebase más adelante */}
-          <TouchableOpacity style={estilos.boton}>
+          {error ? <Text style={estilos.error}>{error}</Text> : null}
+
+          <TouchableOpacity style={estilos.boton} onPress={manejarRegistro}>
             <Text style={estilos.textoBoton}>Registrarte</Text>
           </TouchableOpacity>
 

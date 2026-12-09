@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { validarLogin } from '../validaciones';
 import { estilos } from './styles';
 
 export default function LoginScreen({ navigation }) {
   // Guardan lo que el usuario va escribiendo
   const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
+  const [error, setError] = useState('');
+
+  const manejarIngreso = () => {
+    setError(validarLogin(email, contrasena));
+  };
 
   return (
     <SafeAreaView style={estilos.contenedor}>
@@ -38,8 +44,9 @@ export default function LoginScreen({ navigation }) {
           autoCapitalize="none"
         />
 
-        {/* Todavía no hace nada: se conecta con Firebase más adelante */}
-        <TouchableOpacity style={estilos.boton}>
+        {error ? <Text style={estilos.error}>{error}</Text> : null}
+
+        <TouchableOpacity style={estilos.boton} onPress={manejarIngreso}>
           <Text style={estilos.textoBoton}>Iniciar sesión</Text>
         </TouchableOpacity>
       </KeyboardAvoidingView>

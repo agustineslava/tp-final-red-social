@@ -35,6 +35,12 @@ export const estilos = StyleSheet.create({
     fontSize: 14,
     color: '#262626',
   },
+  error: {
+    marginTop: 8,
+    textAlign: 'center',
+    fontSize: 13,
+    color: '#ED4956',
+  },
   boton: {
     height: 46,
     marginTop: 24,
