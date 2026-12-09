@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
@@ -13,18 +13,21 @@ export default function RegisterScreen({ navigation }) {
   // El nombre de usuario es solo para mostrar: se ingresa con el correo
   const [nombreUsuario, setNombreUsuario] = useState('');
   const [error, setError] = useState('');
+  const [cargando, setCargando] = useState(false);
 
   const manejarRegistro = async () => {
     const errorValidacion = validarRegistro(email, contrasena, nombreUsuario);
     setError(errorValidacion);
     if (errorValidacion) return;
 
+    setCargando(true);
     try {
       const credencial = await createUserWithEmailAndPassword(auth, email.trim(), contrasena);
       // Firebase crea la cuenta sin nombre, así que se guarda en un segundo paso
       await updateProfile(credencial.user, { displayName: nombreUsuario.trim() });
     } catch (errorFirebase) {
       setError(obtenerMensajeError(errorFirebase.code));
+      setCargando(false);
     }
   };
 
@@ -78,8 +81,16 @@ export default function RegisterScreen({ navigation }) {
 
           {error ? <Text style={estilos.error}>{error}</Text> : null}
 
-          <TouchableOpacity style={estilos.boton} onPress={manejarRegistro}>
-            <Text style={estilos.textoBoton}>Registrarte</Text>
+          <TouchableOpacity
+            style={[estilos.boton, cargando && estilos.botonDeshabilitado]}
+            onPress={manejarRegistro}
+            disabled={cargando}
+          >
+            {cargando ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={estilos.textoBoton}>Registrarte</Text>
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity

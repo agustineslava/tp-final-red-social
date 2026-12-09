@@ -42,6 +42,9 @@ export const estilos = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#0095F6',
   },
+  botonDeshabilitado: {
+    opacity: 0.6,
+  },
   textoBoton: {
     fontSize: 14,
     fontWeight: '600',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
@@ -12,17 +12,20 @@ export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
   const [error, setError] = useState('');
+  const [cargando, setCargando] = useState(false);
 
   const manejarIngreso = async () => {
     const errorValidacion = validarLogin(email, contrasena);
     setError(errorValidacion);
     if (errorValidacion) return;
 
+    setCargando(true);
     try {
       // Si sale bien, AppNavigator detecta la sesión y muestra el Home
       await signInWithEmailAndPassword(auth, email.trim(), contrasena);
     } catch (errorFirebase) {
       setError(obtenerMensajeError(errorFirebase.code));
+      setCargando(false);
     }
   };
 
@@ -58,8 +61,16 @@ export default function LoginScreen({ navigation }) {
 
         {error ? <Text style={estilos.error}>{error}</Text> : null}
 
-        <TouchableOpacity style={estilos.boton} onPress={manejarIngreso}>
-          <Text style={estilos.textoBoton}>Iniciar sesión</Text>
+        <TouchableOpacity
+          style={[estilos.boton, cargando && estilos.botonDeshabilitado]}
+          onPress={manejarIngreso}
+          disabled={cargando}
+        >
+          {cargando ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={estilos.textoBoton}>Iniciar sesión</Text>
+          )}
         </TouchableOpacity>
       </KeyboardAvoidingView>
 
