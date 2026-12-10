@@ -12,10 +12,11 @@ export const estilos = StyleSheet.create({
     fontSize: 24,
     fontWeight: '700',
     color: '#262626',
+    marginTop: 10,
   },
   subtitulo: {
-    marginTop: 8,
-    fontSize: 14,
-    color: '#8E8E8E',
+    marginTop: 12,
+    fontSize: 20,
+    color: '#474747',
   },
 });

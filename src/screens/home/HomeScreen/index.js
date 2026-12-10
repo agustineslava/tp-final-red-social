@@ -1,11 +1,58 @@
-import { Text, View } from 'react-native';
 import { estilos } from './styles';
+import { View, Text, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { auth } from '../../../config/firebase';
+
 
 export default function HomeScreen() {
+  const publicaciones = [{
+    id : 1,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  }
+]
+
+  const [nombre, setNombre] = useState('');
+
+  useFocusEffect(
+    useCallback(() => {
+      const actualizarNombre = async () => {
+        try {
+          const usuario = auth.currentUser;
+          if (usuario) {
+            await usuario.reload();
+            const usuarioActual = auth.currentUser;
+            setNombre(
+              usuarioActual.displayName || usuarioActual.email
+            );
+          }
+        } catch (error) {
+          console.log('Error al obtener usuario:', error);
+        }
+      };
+      actualizarNombre();
+    }, [])
+  );
+
   return (
-    <View style={estilos.contenedor}>
-      <Text style={estilos.titulo}>Home</Text>
-      <Text style={estilos.subtitulo}>Pantalla en construcción</Text>
-    </View>
+    <KeyboardAvoidingView
+            style = {estilos.screen}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+            <ScrollView
+                contentContainerStyle = {estilos.container}
+                keyboardShouldPersistTaps="handled"
+            >                
+            <View style = {estilos.contenedor}>  
+                <Text style={estilos.titulo}>Home</Text>
+                <Text style={estilos.subtitulo}>¡Bienvenido, {nombre}!</Text>
+            </View>
+            </ScrollView>
+  </KeyboardAvoidingView>
   );
 }

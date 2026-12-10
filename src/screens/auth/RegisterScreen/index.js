@@ -6,10 +6,8 @@ import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
 import { validarRegistro } from '../validaciones';
 import { estilos } from './styles';
-import { send } from 'node:process';
 
 export default function RegisterScreen({ navigation }) {
-  const [send, setSend] = useState ('');
   const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
   // El nombre de usuario es solo para mostrar: se ingresa con el correo
@@ -97,7 +95,7 @@ export default function RegisterScreen({ navigation }) {
 
           <TouchableOpacity
             style={estilos.botonSecundario}
-            onPress={() => navigation.navigate('Login', {nombre: send})}
+            onPress={() => navigation.navigate('Login')}
           >
             <Text style={estilos.textoBotonSecundario}>Ya tengo una cuenta</Text>
           </TouchableOpacity>
