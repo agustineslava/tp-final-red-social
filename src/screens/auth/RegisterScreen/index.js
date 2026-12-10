@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
@@ -6,8 +6,10 @@ import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
 import { validarRegistro } from '../validaciones';
 import { estilos } from './styles';
+import { send } from 'node:process';
 
 export default function RegisterScreen({ navigation }) {
+  const [send, setSend] = useState ('');
   const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
   // El nombre de usuario es solo para mostrar: se ingresa con el correo
@@ -95,7 +97,7 @@ export default function RegisterScreen({ navigation }) {
 
           <TouchableOpacity
             style={estilos.botonSecundario}
-            onPress={() => navigation.navigate('Login')}
+            onPress={() => navigation.navigate('Login', {nombre: send})}
           >
             <Text style={estilos.textoBotonSecundario}>Ya tengo una cuenta</Text>
           </TouchableOpacity>
