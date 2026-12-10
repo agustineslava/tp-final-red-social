@@ -1,33 +1,45 @@
 import { useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useForm, Controller } from 'react-hook-form';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
-import { validarRegistro } from '../validaciones';
 import { estilos } from './styles';
 
+// texto + @ + texto + punto + texto, sin espacios
+const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function RegisterScreen({ navigation }) {
-  const [email, setEmail] = useState('');
-  const [contrasena, setContrasena] = useState('');
-  // El nombre de usuario es solo para mostrar: se ingresa con el correo
-  const [nombreUsuario, setNombreUsuario] = useState('');
-  const [error, setError] = useState('');
-  const [cargando, setCargando] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    getValues,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: { nombreUsuario: '', email: '', contrasena: '', confirmarContrasena: '' },
+  });
 
-  const manejarRegistro = async () => {
-    const errorValidacion = validarRegistro(email, contrasena, nombreUsuario);
-    setError(errorValidacion);
-    if (errorValidacion) return;
+  // Error que devuelve Firebase (correo ya registrado, etc.)
+  const [errorFirebase, setErrorFirebase] = useState('');
 
-    setCargando(true);
+  const registrar = async ({ nombreUsuario, email, contrasena }) => {
+    setErrorFirebase('');
     try {
       const credencial = await createUserWithEmailAndPassword(auth, email.trim(), contrasena);
       // Firebase crea la cuenta sin nombre, así que se guarda en un segundo paso
       await updateProfile(credencial.user, { displayName: nombreUsuario.trim() });
-    } catch (errorFirebase) {
-      setError(obtenerMensajeError(errorFirebase.code));
-      setCargando(false);
+    } catch (error) {
+      setErrorFirebase(obtenerMensajeError(error.code));
     }
   };
 
@@ -38,55 +50,128 @@ export default function RegisterScreen({ navigation }) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         {/* Permite desplazarse si el teclado tapa parte del formulario */}
-        <ScrollView
-          contentContainerStyle={estilos.formulario}
-          keyboardShouldPersistTaps="handled"
-        >
+        <ScrollView contentContainerStyle={estilos.formulario} keyboardShouldPersistTaps="handled">
           <Text style={estilos.titulo}>Creá tu cuenta en Red Social</Text>
           <Text style={estilos.subtitulo}>Compartí fotos y mirá las de tus amigos.</Text>
 
-          <Text style={estilos.etiqueta}>Correo electrónico</Text>
-          <TextInput
-            style={estilos.input}
-            placeholder="Correo electrónico"
-            placeholderTextColor="#8E8E8E"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
+          <View style={estilos.campo}>
+            <Controller
+              control={control}
+              name="nombreUsuario"
+              rules={{
+                required: 'El nombre de usuario es obligatorio.',
+                validate: (valor) =>
+                  valor.trim().length > 0 || 'El nombre de usuario es obligatorio.',
+              }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <TextInput
+                  style={[estilos.input, errors.nombreUsuario && estilos.inputError]}
+                  placeholder="Nombre de usuario"
+                  placeholderTextColor="#8E8E8E"
+                  value={value}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                />
+              )}
+            />
+            {errors.nombreUsuario && (
+              <Text style={estilos.error}>{errors.nombreUsuario.message}</Text>
+            )}
+          </View>
 
-          <Text style={estilos.etiqueta}>Contraseña</Text>
-          <TextInput
-            style={estilos.input}
-            placeholder="Contraseña"
-            placeholderTextColor="#8E8E8E"
-            value={contrasena}
-            onChangeText={setContrasena}
-            secureTextEntry
-            autoCapitalize="none"
-          />
+          <View style={estilos.campo}>
+            <Controller
+              control={control}
+              name="email"
+              rules={{
+                required: 'El correo electrónico es obligatorio.',
+                pattern: {
+                  value: formatoEmail,
+                  message: 'Ingresá un correo electrónico válido.',
+                },
+              }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <TextInput
+                  style={[estilos.input, errors.email && estilos.inputError]}
+                  placeholder="Correo electrónico"
+                  placeholderTextColor="#8E8E8E"
+                  value={value}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                />
+              )}
+            />
+            {errors.email && <Text style={estilos.error}>{errors.email.message}</Text>}
+          </View>
 
-          <Text style={estilos.etiqueta}>Nombre de usuario</Text>
-          <TextInput
-            style={estilos.input}
-            placeholder="Nombre de usuario"
-            placeholderTextColor="#8E8E8E"
-            value={nombreUsuario}
-            onChangeText={setNombreUsuario}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
+          <View style={estilos.campo}>
+            <Controller
+              control={control}
+              name="contrasena"
+              rules={{
+                required: 'La contraseña es obligatoria.',
+                minLength: {
+                  value: 6,
+                  message: 'La contraseña debe tener al menos 6 caracteres.',
+                },
+              }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <TextInput
+                  style={[estilos.input, errors.contrasena && estilos.inputError]}
+                  placeholder="Contraseña"
+                  placeholderTextColor="#8E8E8E"
+                  value={value}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  secureTextEntry
+                  autoCapitalize="none"
+                />
+              )}
+            />
+            {errors.contrasena && <Text style={estilos.error}>{errors.contrasena.message}</Text>}
+          </View>
 
-          {error ? <Text style={estilos.error}>{error}</Text> : null}
+          <View style={estilos.campo}>
+            <Controller
+              control={control}
+              name="confirmarContrasena"
+              rules={{
+                required: 'Confirmá tu contraseña.',
+                // Compara con lo que se escribió en el campo de contraseña
+                validate: (valor) =>
+                  valor === getValues('contrasena') || 'Las contraseñas no coinciden.',
+              }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <TextInput
+                  style={[estilos.input, errors.confirmarContrasena && estilos.inputError]}
+                  placeholder="Confirmar contraseña"
+                  placeholderTextColor="#8E8E8E"
+                  value={value}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  secureTextEntry
+                  autoCapitalize="none"
+                />
+              )}
+            />
+            {errors.confirmarContrasena && (
+              <Text style={estilos.error}>{errors.confirmarContrasena.message}</Text>
+            )}
+          </View>
+
+          {errorFirebase ? <Text style={estilos.errorGeneral}>{errorFirebase}</Text> : null}
 
           <TouchableOpacity
-            style={[estilos.boton, cargando && estilos.botonDeshabilitado]}
-            onPress={manejarRegistro}
-            disabled={cargando}
+            style={[estilos.boton, isSubmitting && estilos.botonDeshabilitado]}
+            onPress={handleSubmit(registrar)}
+            disabled={isSubmitting}
           >
-            {cargando ? (
+            {isSubmitting ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
               <Text style={estilos.textoBoton}>Registrarte</Text>

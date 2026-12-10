@@ -17,9 +17,11 @@ export const estilos = StyleSheet.create({
     fontWeight: '700',
     color: '#262626',
   },
+  campo: {
+    marginBottom: 12,
+  },
   input: {
     height: 48,
-    marginBottom: 12,
     paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: '#DBDBDB',
@@ -28,8 +30,16 @@ export const estilos = StyleSheet.create({
     fontSize: 14,
     color: '#262626',
   },
+  inputError: {
+    borderColor: '#ED4956',
+  },
   error: {
-    marginTop: 8,
+    marginTop: 4,
+    fontSize: 12,
+    color: '#ED4956',
+  },
+  errorGeneral: {
+    marginBottom: 4,
     textAlign: 'center',
     fontSize: 13,
     color: '#ED4956',

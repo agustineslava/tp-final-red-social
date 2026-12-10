@@ -6,7 +6,7 @@ export const estilos = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   formulario: {
-    padding: 20,
+    padding: 24,
   },
   titulo: {
     marginBottom: 8,
@@ -15,38 +15,43 @@ export const estilos = StyleSheet.create({
     color: '#262626',
   },
   subtitulo: {
-    marginBottom: 12,
+    marginBottom: 20,
     fontSize: 14,
-    color: '#262626',
+    color: '#8E8E8E',
   },
-  etiqueta: {
-    marginTop: 12,
-    marginBottom: 8,
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#262626',
+  campo: {
+    marginBottom: 12,
   },
   input: {
-    height: 52,
+    height: 48,
     paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: '#DBDBDB',
-    borderRadius: 14,
+    borderRadius: 6,
+    backgroundColor: '#FAFAFA',
     fontSize: 14,
     color: '#262626',
   },
+  inputError: {
+    borderColor: '#ED4956',
+  },
   error: {
-    marginTop: 8,
+    marginTop: 4,
+    fontSize: 12,
+    color: '#ED4956',
+  },
+  errorGeneral: {
+    marginBottom: 4,
     textAlign: 'center',
     fontSize: 13,
     color: '#ED4956',
   },
   boton: {
-    height: 46,
-    marginTop: 24,
+    height: 48,
+    marginTop: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 23,
+    borderRadius: 8,
     backgroundColor: '#0095F6',
   },
   botonDeshabilitado: {
@@ -58,13 +63,13 @@ export const estilos = StyleSheet.create({
     color: '#FFFFFF',
   },
   botonSecundario: {
-    height: 46,
+    height: 48,
     marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#DBDBDB',
-    borderRadius: 23,
+    borderRadius: 8,
   },
   textoBotonSecundario: {
     fontSize: 14,
