@@ -10,7 +10,7 @@ export default function HomeScreen() {
     id : 1,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil1.jpeg'),
     userName : "Garfield",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion1.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -19,7 +19,7 @@ export default function HomeScreen() {
     id : 2,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil2.jpeg'),
     userName : "Mariana",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion2.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -28,7 +28,7 @@ export default function HomeScreen() {
     id : 3,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil3.jpeg'),
     userName : "Gumball Waterson",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion3.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -37,7 +37,7 @@ export default function HomeScreen() {
     id : 4,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil4.jpeg'),
     userName : "Micaela",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion4.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -46,7 +46,7 @@ export default function HomeScreen() {
     id : 5,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil5.jpeg'),
     userName : "Rigby",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion5.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -55,7 +55,7 @@ export default function HomeScreen() {
     id : 6,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil6.jpeg'),
     userName : "Lisa Simpson",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion6.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -64,7 +64,7 @@ export default function HomeScreen() {
     id : 7,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil7.jpeg'),
     userName : "Rick Sanchez",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion7.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -73,7 +73,7 @@ export default function HomeScreen() {
     id : 8,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil8.jpeg'),
     userName : "Star Butterfly",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion8.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -82,7 +82,7 @@ export default function HomeScreen() {
     id : 9,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil9.jpeg'),
     userName : "Timmy Turner",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion9.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
@@ -91,7 +91,7 @@ export default function HomeScreen() {
     id : 10,
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil10.jpeg'),
     userName : "Polar",
-    imagen : require(''),
+    imagen : require('../../../components/fotoPublicacion/publicacion10.jpeg'),
     descripcion : "",
     likes : 245,
     comentarios : 32
