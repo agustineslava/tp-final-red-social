@@ -60,13 +60,19 @@ export default function RegisterScreen({ navigation }) {
               name="nombreUsuario"
               rules={{
                 required: 'El nombre de usuario es obligatorio.',
-                validate: (valor) =>
-                  valor.trim().length > 0 || 'El nombre de usuario es obligatorio.',
+                minLength: {
+                  value: 3,
+                  message: 'El nombre de usuario debe tener al menos 3 caracteres.',
+                },
+                pattern: {
+                  value: /^\S+$/,
+                  message: 'El nombre de usuario no puede tener espacios.',
+                },
               }}
               render={({ field: { onChange, onBlur, value } }) => (
                 <TextInput
                   style={[estilos.input, errors.nombreUsuario && estilos.inputError]}
-                  placeholder="Nombre de usuario"
+                  placeholder="Nombre de usuario (ej: agus_eslava)"
                   placeholderTextColor="#8E8E8E"
                   value={value}
                   onChangeText={onChange}
