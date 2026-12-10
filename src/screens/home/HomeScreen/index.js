@@ -14,7 +14,88 @@ export default function HomeScreen() {
     descripcion : "",
     likes : 245,
     comentarios : 32
-  }
+  },
+  {
+    id : 2,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 3,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 4,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 5,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 6,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 7,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 8,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 9,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
+  {
+    id : 10,
+    fotoPerfil : require(''),
+    userName : "",
+    imagen : require(''),
+    descripcion : "",
+    likes : 245,
+    comentarios : 32
+  },
 ]
 
   const [nombre, setNombre] = useState('');
