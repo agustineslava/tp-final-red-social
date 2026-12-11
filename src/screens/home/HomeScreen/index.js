@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, 
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { auth } from '../../../config/firebase';
-
+import IconoLike from '../../../components/iconos/like.svg'
+import IconoComentario from '../../../components/iconos/Comentar.svg'
 
 export default function HomeScreen() {
   const publicaciones = [{
@@ -13,7 +14,7 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion1.jpeg'),
     descripcion : "Viernes de pelis",
     likes : 245,
-    comentarios : 32
+    comentarios : 32,
   },
   {
     id : 2,
@@ -137,12 +138,23 @@ export default function HomeScreen() {
                   keyExtractor = {(item) => item.id.toString()}
                   renderItem = {({ item }) => (
                     <View style = {estilos.posts}>
+                      <View style = {estilos.encabezado}>
                         <Image style = {estilos.per} source = {item.fotoPerfil}/>
                         <Text style = {estilos.name}> {item.userName} </Text>
+                      </View>
+                      <View style = {estilos.contenido}>
                         <Image style = {estilos.publi} source = {item.imagen}/>
-                        <Text style = {estilos.desc}> {item.descripcion} </Text>
+                      </View>
+                      <View style = {estilos.mecom}>
+                        <IconoLike/> 
                         <Text style = {estilos.mg}> {item.likes} </Text>
+                        <IconoComentario/>
                         <Text style = {estilos.com}> {item.comentarios} </Text>
+                      </View>
+                      <View style = {estilos.namedesc}>
+                          <Text style = {estilos.name}> {item.userName} </Text>
+                          <Text style = {estilos.desc}> {item.descripcion} </Text>
+                      </View>                    
                     </View>
                   )}
                 />

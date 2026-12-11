@@ -23,9 +23,55 @@ export const estilos = StyleSheet.create({
     width : 320,
     height : 900,
     padding: 10,
-    marginBottom: 20,
-  }
+    marginBottom: 10,
+  },
+  encabezado : {
+    flexDirection : 'row',
+    alignItems : 'center',
+    gap: 5,
+    marginBottom:10,
+    paddingLeft: 10,
+  },  
   per : {
-
+    width : 40,
+    height : 40,
+    borderRadius : 160,
+  },
+  name : {
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginTop: 10,
+  },
+  contenido : {
+    width: 160, 
+  },
+  publi : {
+    height: 350,
+    width: 300,
+    borderRadius : 10,
+  },
+  mecom : {
+    flexDirection : 'row',
+    gap: 10,
+    paddingTop: 10,
+    paddingLeft: 5,
+  },
+  namedesc : {
+    flexDirection : 'row',
+    gap:4,
+    paddingLeft: 5,
+  },
+  desc : {
+    fontWeight : 400,
+    fontSize: 15,
+    paddingTop: 12 ,
+  },
+  mg : {
+  
+  },
+  com : {
+    
+  },
+  svg:{
   }
 });
