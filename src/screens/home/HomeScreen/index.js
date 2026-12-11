@@ -21,8 +21,8 @@ export default function HomeScreen() {
     userName : "Mariana",
     imagen : require('../../../components/fotoPublicacion/publicacion2.jpeg'),
     descripcion : "Escapadita de finde!!",
-    likes : 245,
-    comentarios : 32
+    likes : 182,
+    comentarios : 15
   },
   {
     id : 3,
@@ -30,8 +30,8 @@ export default function HomeScreen() {
     userName : "Gumball Waterson",
     imagen : require('../../../components/fotoPublicacion/publicacion3.jpeg'),
     descripcion : "Fotito con la maquina y la nave",
-    likes : 245,
-    comentarios : 32
+    likes : 390,
+    comentarios : 48
   },
   {
     id : 4,
@@ -39,8 +39,8 @@ export default function HomeScreen() {
     userName : "Micaela",
     imagen : require('../../../components/fotoPublicacion/publicacion4.jpeg'),
     descripcion : "#UNOFINAL",
-    likes : 245,
-    comentarios : 32
+    likes : 567,
+    comentarios : 67
   },
   {
     id : 5,
@@ -48,8 +48,8 @@ export default function HomeScreen() {
     userName : "Rigby",
     imagen : require('../../../components/fotoPublicacion/publicacion5.jpeg'),
     descripcion : "Creo que rompimos algo con Mordo PD: Benson se enojo",
-    likes : 245,
-    comentarios : 32
+    likes : 123,
+    comentarios : 21
   },
   {
     id : 6,
@@ -57,8 +57,8 @@ export default function HomeScreen() {
     userName : "Lisa Simpson",
     imagen : require('../../../components/fotoPublicacion/publicacion6.jpeg'),
     descripcion : "Modo hippie",
-    likes : 245,
-    comentarios : 32
+    likes : 891,
+    comentarios : 95
   },
   {
     id : 7,
@@ -66,8 +66,8 @@ export default function HomeScreen() {
     userName : "Rick Sanchez",
     imagen : require('../../../components/fotoPublicacion/publicacion7.jpeg'),
     descripcion : "Pensando que mas inventar",
-    likes : 245,
-    comentarios : 32
+    likes : 432,
+    comentarios : 43
   },
   {
     id : 8,
@@ -75,8 +75,8 @@ export default function HomeScreen() {
     userName : "Star Butterfly",
     imagen : require('../../../components/fotoPublicacion/publicacion8.jpeg'),
     descripcion : "No soy bruja soy MAGICA",
-    likes : 245,
-    comentarios : 32
+    likes : 276,
+    comentarios : 28
   },
   {
     id : 9,
@@ -84,8 +84,8 @@ export default function HomeScreen() {
     userName : "Timmy Turner",
     imagen : require('../../../components/fotoPublicacion/publicacion9.jpeg'),
     descripcion : "Noche de play, que bronca me dan los ratas.",
-    likes : 245,
-    comentarios : 32
+    likes : 654,
+    comentarios : 76
   },
   {
     id : 10,
@@ -93,8 +93,8 @@ export default function HomeScreen() {
     userName : "Polar",
     imagen : require('../../../components/fotoPublicacion/publicacion10.jpeg'),
     descripcion : "Enseñar es mi pasion",
-    likes : 245,
-    comentarios : 32
+    likes : 318,
+    comentarios : 19
   },
 ]
 
