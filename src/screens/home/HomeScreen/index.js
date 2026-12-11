@@ -11,7 +11,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil1.jpeg'),
     userName : "Garfield",
     imagen : require('../../../components/fotoPublicacion/publicacion1.jpeg'),
-    descripcion : "",
+    descripcion : "Viernes de pelis",
     likes : 245,
     comentarios : 32
   },
@@ -20,7 +20,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil2.jpeg'),
     userName : "Mariana",
     imagen : require('../../../components/fotoPublicacion/publicacion2.jpeg'),
-    descripcion : "",
+    descripcion : "Escapadita de finde!!",
     likes : 245,
     comentarios : 32
   },
@@ -29,7 +29,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil3.jpeg'),
     userName : "Gumball Waterson",
     imagen : require('../../../components/fotoPublicacion/publicacion3.jpeg'),
-    descripcion : "",
+    descripcion : "Fotito con la maquina y la nave",
     likes : 245,
     comentarios : 32
   },
@@ -38,7 +38,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil4.jpeg'),
     userName : "Micaela",
     imagen : require('../../../components/fotoPublicacion/publicacion4.jpeg'),
-    descripcion : "",
+    descripcion : "#UNOFINAL",
     likes : 245,
     comentarios : 32
   },
@@ -47,7 +47,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil5.jpeg'),
     userName : "Rigby",
     imagen : require('../../../components/fotoPublicacion/publicacion5.jpeg'),
-    descripcion : "",
+    descripcion : "Creo que rompimos algo con Mordo PD: Benson se enojo",
     likes : 245,
     comentarios : 32
   },
@@ -56,7 +56,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil6.jpeg'),
     userName : "Lisa Simpson",
     imagen : require('../../../components/fotoPublicacion/publicacion6.jpeg'),
-    descripcion : "",
+    descripcion : "Modo hippie",
     likes : 245,
     comentarios : 32
   },
@@ -65,7 +65,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil7.jpeg'),
     userName : "Rick Sanchez",
     imagen : require('../../../components/fotoPublicacion/publicacion7.jpeg'),
-    descripcion : "",
+    descripcion : "Pensando que mas inventar",
     likes : 245,
     comentarios : 32
   },
@@ -74,7 +74,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil8.jpeg'),
     userName : "Star Butterfly",
     imagen : require('../../../components/fotoPublicacion/publicacion8.jpeg'),
-    descripcion : "",
+    descripcion : "No soy bruja soy MAGICA",
     likes : 245,
     comentarios : 32
   },
@@ -83,7 +83,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil9.jpeg'),
     userName : "Timmy Turner",
     imagen : require('../../../components/fotoPublicacion/publicacion9.jpeg'),
-    descripcion : "",
+    descripcion : "Noche de play, que bronca me dan los ratas.",
     likes : 245,
     comentarios : 32
   },
@@ -92,7 +92,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil10.jpeg'),
     userName : "Polar",
     imagen : require('../../../components/fotoPublicacion/publicacion10.jpeg'),
-    descripcion : "",
+    descripcion : "Enseñar es mi pasion",
     likes : 245,
     comentarios : 32
   },
