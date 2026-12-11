@@ -19,4 +19,13 @@ export const estilos = StyleSheet.create({
     fontSize: 20,
     color: '#474747',
   },
+  posts : {
+    width : 320,
+    height : 900,
+    padding: 10,
+    marginBottom: 20,
+  }
+  per : {
+
+  }
 });

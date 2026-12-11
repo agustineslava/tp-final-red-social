@@ -1,5 +1,5 @@
 import { estilos } from './styles';
-import { View, Text, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, FlatList, Image } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { auth } from '../../../config/firebase';
@@ -132,6 +132,20 @@ export default function HomeScreen() {
             <View style = {estilos.contenedor}>  
                 <Text style={estilos.titulo}>Home</Text>
                 <Text style={estilos.subtitulo}>¡Bienvenido, {nombre}!</Text>
+                <FlatList
+                  data = {publicaciones}
+                  keyExtractor = {(item) => item.id.toString()}
+                  renderItem = {({ item }) => (
+                    <View style = {estilos.posts}>
+                        <Image style = {estilos.per} source = {item.fotoPerfil}/>
+                        <Text style = {estilos.name}> {item.userName} </Text>
+                        <Image style = {estilos.publi} source = {item.imagen}/>
+                        <Text style = {estilos.desc}> {item.descripcion} </Text>
+                        <Text style = {estilos.mg}> {item.likes} </Text>
+                        <Text style = {estilos.com}> {item.comentarios} </Text>
+                    </View>
+                  )}
+                />
             </View>
             </ScrollView>
   </KeyboardAvoidingView>
