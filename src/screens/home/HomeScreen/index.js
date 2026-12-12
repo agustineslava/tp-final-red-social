@@ -1,5 +1,5 @@
 import { estilos } from './styles';
-import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList, Image } from 'react-native';
+import { View, Text, KeyboardAvoidingView, Platform, FlatList, Image } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { auth } from '../../../config/firebase';
@@ -54,7 +54,7 @@ export default function HomeScreen() {
     fotoPerfil : require('../../../components/fotoPerfil/fotoperfil5.jpeg'),
     userName : "Rigby",
     imagen : require('../../../components/fotoPublicacion/publicacion5.jpeg'),
-    descripcion : "Creo que rompimos algo con Mordo PD: Benson se enojo",
+    descripcion : "Creo que rompimos algo con Mordo PD: Creo que Benson se enojo" ,
     likes : 123,
     comentarios : 21,
     imagenLike : require('../../../components/iconos/like.png'),
@@ -179,7 +179,7 @@ export default function HomeScreen() {
               <Image source={item.imagenLike} style = {estilos.imglike} />
               <Text style={estilos.mg}>{item.likes}</Text>
               <Image source={item.imagenComentario} style = {estilos.imgcom} />
-              <Text style={estilos.com}>{item.comentarios}</Text>
+              <Text style={estilos.mg}>{item.comentarios}</Text>
             </View>
             <View style={estilos.namedesc}>
               <Text style={estilos.name}>{item.userName}</Text>
