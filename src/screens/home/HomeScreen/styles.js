@@ -6,13 +6,13 @@ export const estilos = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#FFFFFF',
+    marginBottom: 0,
   },
   titulo: {
     fontSize: 24,
     fontWeight: '700',
     color: '#262626',
-    marginTop: 10,
+    marginTop: 40,
   },
   subtitulo: {
     marginTop: 12,
@@ -66,12 +66,12 @@ export const estilos = StyleSheet.create({
     fontSize: 15,
     paddingTop: 12 ,
   },
-  mg : {
-  
+  imglike : {
+    width: 30,
+    height: 19
   },
-  com : {
-    
+  imgcom : {
+    width: 20,
+    height: 20
   },
-  svg:{
-  }
 });

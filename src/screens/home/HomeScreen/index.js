@@ -1,10 +1,8 @@
 import { estilos } from './styles';
-import { View, Text, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, FlatList, Image } from 'react-native';
+import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList, Image } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { auth } from '../../../config/firebase';
-import IconoLike from '../../../components/iconos/like.svg'
-import IconoComentario from '../../../components/iconos/Comentar.svg'
 
 export default function HomeScreen() {
   const publicaciones = [{
@@ -15,6 +13,8 @@ export default function HomeScreen() {
     descripcion : "Viernes de pelis",
     likes : 245,
     comentarios : 32,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')
   },
   {
     id : 2,
@@ -23,7 +23,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion2.jpeg'),
     descripcion : "Escapadita de finde!!",
     likes : 182,
-    comentarios : 15
+    comentarios : 15,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png') 
   },
   {
     id : 3,
@@ -32,7 +34,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion3.jpeg'),
     descripcion : "Fotito con la maquina y la nave",
     likes : 390,
-    comentarios : 48
+    comentarios : 48,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')
   },
   {
     id : 4,
@@ -41,7 +45,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion4.jpeg'),
     descripcion : "#UNOFINAL",
     likes : 567,
-    comentarios : 67
+    comentarios : 67,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')  
   },
   {
     id : 5,
@@ -50,7 +56,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion5.jpeg'),
     descripcion : "Creo que rompimos algo con Mordo PD: Benson se enojo",
     likes : 123,
-    comentarios : 21
+    comentarios : 21,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
   {
     id : 6,
@@ -59,7 +67,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion6.jpeg'),
     descripcion : "Modo hippie",
     likes : 891,
-    comentarios : 95
+    comentarios : 95,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
   {
     id : 7,
@@ -68,7 +78,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion7.jpeg'),
     descripcion : "Pensando que mas inventar",
     likes : 432,
-    comentarios : 43
+    comentarios : 43,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
   {
     id : 8,
@@ -77,7 +89,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion8.jpeg'),
     descripcion : "No soy bruja soy MAGICA",
     likes : 276,
-    comentarios : 28
+    comentarios : 28,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
   {
     id : 9,
@@ -86,7 +100,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion9.jpeg'),
     descripcion : "Noche de play, que bronca me dan los ratas.",
     likes : 654,
-    comentarios : 76
+    comentarios : 76,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
   {
     id : 10,
@@ -95,7 +111,9 @@ export default function HomeScreen() {
     imagen : require('../../../components/fotoPublicacion/publicacion10.jpeg'),
     descripcion : "Enseñar es mi pasion",
     likes : 318,
-    comentarios : 19
+    comentarios : 19,
+    imagenLike : require('../../../components/iconos/like.png'),
+    imagenComentario : require('../../../components/iconos/Comentar.png')    
   },
 ]
 
@@ -123,43 +141,54 @@ export default function HomeScreen() {
 
   return (
     <KeyboardAvoidingView
-            style = {estilos.screen}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    style={estilos.screen}
+    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-            <ScrollView
-                contentContainerStyle = {estilos.container}
-                keyboardShouldPersistTaps="handled"
-            >                
-            <View style = {estilos.contenedor}>  
-                <Text style={estilos.titulo}>Home</Text>
-                <Text style={estilos.subtitulo}>¡Bienvenido, {nombre}!</Text>
-                <FlatList
-                  data = {publicaciones}
-                  keyExtractor = {(item) => item.id.toString()}
-                  renderItem = {({ item }) => (
-                    <View style = {estilos.posts}>
-                      <View style = {estilos.encabezado}>
-                        <Image style = {estilos.per} source = {item.fotoPerfil}/>
-                        <Text style = {estilos.name}> {item.userName} </Text>
-                      </View>
-                      <View style = {estilos.contenido}>
-                        <Image style = {estilos.publi} source = {item.imagen}/>
-                      </View>
-                      <View style = {estilos.mecom}>
-                        <IconoLike/> 
-                        <Text style = {estilos.mg}> {item.likes} </Text>
-                        <IconoComentario/>
-                        <Text style = {estilos.com}> {item.comentarios} </Text>
-                      </View>
-                      <View style = {estilos.namedesc}>
-                          <Text style = {estilos.name}> {item.userName} </Text>
-                          <Text style = {estilos.desc}> {item.descripcion} </Text>
-                      </View>                    
-                    </View>
-                  )}
-                />
+      <FlatList
+        data={publicaciones}
+        keyExtractor={(item) => item.id.toString()}
+        contentContainerStyle={estilos.container}
+        keyboardShouldPersistTaps="handled"
+
+        ListHeaderComponent={
+          <View style={estilos.contenedor}>
+            <Text style={estilos.titulo}>Home</Text>
+            <Text style={estilos.subtitulo}>
+              ¡Bienvenido, {nombre}!
+            </Text>
+          </View>
+        }
+
+        renderItem={({ item }) => (
+          <View style={estilos.contenedor}>
+          <View style={estilos.posts}>
+            <View style={estilos.encabezado}>
+              <Image
+                style={estilos.per}
+                source={item.fotoPerfil}
+              />
+              <Text style={estilos.name}>{item.userName}</Text>
             </View>
-            </ScrollView>
+            <View style={estilos.contenido}>
+              <Image
+                style={estilos.publi}
+                source={item.imagen}
+              />
+            </View>
+            <View style={estilos.mecom}>
+              <Image source={item.imagenLike} style = {estilos.imglike} />
+              <Text style={estilos.mg}>{item.likes}</Text>
+              <Image source={item.imagenComentario} style = {estilos.imgcom} />
+              <Text style={estilos.com}>{item.comentarios}</Text>
+            </View>
+            <View style={estilos.namedesc}>
+              <Text style={estilos.name}>{item.userName}</Text>
+              <Text style={estilos.desc}>{item.descripcion}</Text>
+            </View>
+          </View>
+          </View>
+        )}
+      />
   </KeyboardAvoidingView>
-  );
+);
 }
