@@ -66,8 +66,8 @@ export const estilos = StyleSheet.create({
     color:'white'
   },
   imglike : {
-    width: 30,
-    height: 19
+    width: 20,
+    height: 20
   },
   imgcom : {
     width: 20,
