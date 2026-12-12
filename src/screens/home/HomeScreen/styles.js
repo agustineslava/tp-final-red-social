@@ -5,24 +5,24 @@ export const estilos = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: 10,
+    backgroundColor:'black'
   },
   titulo: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#262626',
+    color: 'white',
     marginTop: 20,
   },
   subtitulo: {
     marginTop: 5,
     fontSize: 20,
-    color: '#474747',
+    color: '#a09e9e',
   },
   posts : {
     width : 320,
-    height : 470,
-    padding: 10,
-    marginBottom: 10,
+    height : 470 ,
+    padding: 15,
   },
   encabezado : {
     flexDirection : 'row',
@@ -40,18 +40,16 @@ export const estilos = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
     marginTop: 10,
-  },
-  contenido : {
-    width: 160, 
+    color: 'white'
   },
   publi : {
-    height: 365,
+    height: 340,
     width: 300,
     borderRadius : 10,
   },
   mecom : {
     flexDirection : 'row',
-    gap: 10,
+    gap: 5,
     paddingTop: 10,
     paddingLeft: 5,
   },
@@ -64,12 +62,8 @@ export const estilos = StyleSheet.create({
     fontWeight : 400,
     fontSize: 15,
     paddingTop: 12 ,
-    width: 190
-  },
-  desc2:{
-    textAlign: 'left',
-    fontWeight: 400,
-    width: 190,
+    flexShrink: 1,
+    color:'white'
   },
   imglike : {
     width: 30,
@@ -80,6 +74,7 @@ export const estilos = StyleSheet.create({
     height: 20
   },
   mg : {
-    fontWeight : 500
+    fontWeight : 500,
+    color: 'white'
   }
 });

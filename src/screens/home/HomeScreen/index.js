@@ -182,8 +182,10 @@ export default function HomeScreen() {
               <Text style={estilos.mg}>{item.comentarios}</Text>
             </View>
             <View style={estilos.namedesc}>
-              <Text style={estilos.name}>{item.userName}</Text>
-              <Text style={estilos.desc}>{item.descripcion}</Text>
+              <Text style = {estilos.descname}>
+                <Text style={estilos.name}>{item.userName}</Text>
+                <Text style={estilos.desc}> {item.descripcion}</Text>
+              </Text>
             </View>
           </View>
           </View>
