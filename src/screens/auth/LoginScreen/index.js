@@ -1,72 +1,118 @@
 import { useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useForm, Controller } from 'react-hook-form';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
-import { validarLogin } from '../validaciones';
 import { estilos } from './styles';
 
+// texto + @ + texto + punto + texto, sin espacios
+const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function LoginScreen({ navigation }) {
-  // Guardan lo que el usuario va escribiendo
-  const [email, setEmail] = useState('');
-  const [contrasena, setContrasena] = useState('');
-  const [error, setError] = useState('');
-  const [cargando, setCargando] = useState(false);
+  // Un solo useForm maneja los valores y errores de todos los campos
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: { email: '', contrasena: '' },
+  });
 
-  const manejarIngreso = async () => {
-    const errorValidacion = validarLogin(email, contrasena);
-    setError(errorValidacion);
-    if (errorValidacion) return;
+  // Error que devuelve Firebase (credenciales incorrectas, etc.)
+  const [errorFirebase, setErrorFirebase] = useState('');
 
-    setCargando(true);
+  // Solo se ejecuta si las validaciones de los campos pasaron
+  const ingresar = async ({ email, contrasena }) => {
+    setErrorFirebase('');
     try {
       // Si sale bien, AppNavigator detecta la sesión y muestra el Home
       await signInWithEmailAndPassword(auth, email.trim(), contrasena);
-    } catch (errorFirebase) {
-      setError(obtenerMensajeError(errorFirebase.code));
-      setCargando(false);
+    } catch (error) {
+      setErrorFirebase(obtenerMensajeError(error.code));
     }
   };
 
   return (
     <SafeAreaView style={estilos.contenedor}>
-      {/* Sube el contenido para que el teclado no tape los campos */}
       <KeyboardAvoidingView
         style={estilos.formulario}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <Text style={estilos.titulo}>Red Social</Text>
 
-        <TextInput
-          style={estilos.input}
-          placeholder="Correo electrónico"
-          placeholderTextColor="#8E8E8E"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
+        <View style={estilos.campo}>
+          <Controller
+            control={control}
+            name="email"
+            rules={{
+              required: 'El correo electrónico es obligatorio.',
+              pattern: {
+                value: formatoEmail,
+                message: 'Ingresá un correo electrónico válido.',
+              },
+            }}
+            render={({ field: { onChange, onBlur, value } }) => (
+              <TextInput
+                style={[estilos.input, errors.email && estilos.inputError]}
+                placeholder="Correo electrónico"
+                placeholderTextColor="#8E8E8E"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+            )}
+          />
+          {errors.email && <Text style={estilos.error}>{errors.email.message}</Text>}
+        </View>
 
-        <TextInput
-          style={estilos.input}
-          placeholder="Contraseña"
-          placeholderTextColor="#8E8E8E"
-          value={contrasena}
-          onChangeText={setContrasena}
-          secureTextEntry
-          autoCapitalize="none"
-        />
+        <View style={estilos.campo}>
+          <Controller
+            control={control}
+            name="contrasena"
+            rules={{
+              required: 'La contraseña es obligatoria.',
+              minLength: {
+                value: 6,
+                message: 'La contraseña debe tener al menos 6 caracteres.',
+              },
+            }}
+            render={({ field: { onChange, onBlur, value } }) => (
+              <TextInput
+                style={[estilos.input, errors.contrasena && estilos.inputError]}
+                placeholder="Contraseña"
+                placeholderTextColor="#8E8E8E"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                secureTextEntry
+                autoCapitalize="none"
+              />
+            )}
+          />
+          {errors.contrasena && <Text style={estilos.error}>{errors.contrasena.message}</Text>}
+        </View>
 
-        {error ? <Text style={estilos.error}>{error}</Text> : null}
+        {errorFirebase ? <Text style={estilos.errorGeneral}>{errorFirebase}</Text> : null}
 
         <TouchableOpacity
-          style={[estilos.boton, cargando && estilos.botonDeshabilitado]}
-          onPress={manejarIngreso}
-          disabled={cargando}
+          style={[estilos.boton, isSubmitting && estilos.botonDeshabilitado]}
+          onPress={handleSubmit(ingresar)}
+          disabled={isSubmitting}
         >
-          {cargando ? (
+          {isSubmitting ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text style={estilos.textoBoton}>Iniciar sesión</Text>
