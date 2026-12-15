@@ -4,6 +4,7 @@ import HomeScreen from '../../screens/home/HomeScreen';
 import SearchScreen from '../../screens/profile/SearchScreen';
 import ProfileScreen from '../../screens/profile/ProfileScreen';
 import { estilos } from './styles';
+import BarraSuperior from '../../components/BarraSuperior';
 
 const Tab = createBottomTabNavigator();
 
@@ -17,11 +18,12 @@ const iconos = {
 export default function MainTabs() {
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
+            screenOptions={({ route }) => ({
+        headerShown: true,
+        header: () => <BarraSuperior />,
         tabBarShowLabel: false,
-        tabBarActiveTintColor: '#262626',
-        tabBarInactiveTintColor: '#262626',
+        tabBarActiveTintColor: '#FFFFFF',
+        tabBarInactiveTintColor: '#FFFFFF',
         tabBarStyle: estilos.barra,
         tabBarIcon: ({ focused, color }) => {
           const { activo, inactivo } = iconos[route.name];
