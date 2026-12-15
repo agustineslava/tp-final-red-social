@@ -14,6 +14,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
+import LogoMemegram from '../../../components/LogoMemegram';
 import { estilos } from './styles';
 
 // texto + @ + texto + punto + texto, sin espacios
@@ -52,8 +53,11 @@ export default function RegisterScreen({ navigation }) {
       >
         {/* Permite desplazarse si el teclado tapa parte del formulario */}
         <ScrollView contentContainerStyle={estilos.formulario} keyboardShouldPersistTaps="handled">
-          <Text style={estilos.titulo}>Creá tu cuenta en Red Social</Text>
-          <Text style={estilos.subtitulo}>Compartí fotos y mirá las de tus amigos.</Text>
+          <View style={estilos.cabecera}>
+            <LogoMemegram vertical tamanoLogo={90} tamanoTexto={42} />
+          </View>
+          <Text style={estilos.titulo}>Creá tu cuenta</Text>
+          <Text style={estilos.subtitulo}>Compartí memes y mirá los de tus amigos.</Text>
 
           <View style={estilos.campo}>
             <Controller

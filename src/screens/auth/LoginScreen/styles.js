@@ -3,19 +3,16 @@ import { StyleSheet } from 'react-native';
 export const estilos = StyleSheet.create({
   contenedor: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#000000',
   },
   formulario: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
-  titulo: {
+  cabecera: {
+    alignItems: 'center',
     marginBottom: 32,
-    textAlign: 'center',
-    fontSize: 36,
-    fontWeight: '700',
-    color: '#262626',
   },
   campo: {
     marginBottom: 12,
@@ -24,25 +21,25 @@ export const estilos = StyleSheet.create({
     height: 48,
     paddingHorizontal: 14,
     borderWidth: 1,
-    borderColor: '#DBDBDB',
+    borderColor: '#262626',
     borderRadius: 6,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: '#121212',
     fontSize: 14,
-    color: '#262626',
+    color: '#FFFFFF',
   },
   inputError: {
-    borderColor: '#ED4956',
+    borderColor: '#FF4D6D',
   },
   error: {
     marginTop: 4,
     fontSize: 12,
-    color: '#ED4956',
+    color: '#FF4D6D',
   },
   errorGeneral: {
     marginBottom: 4,
     textAlign: 'center',
     fontSize: 13,
-    color: '#ED4956',
+    color: '#FF4D6D',
   },
   boton: {
     height: 48,
@@ -50,7 +47,7 @@ export const estilos = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#0095F6',
+    backgroundColor: '#D6249F', // magenta del logo
   },
   botonDeshabilitado: {
     opacity: 0.6,
@@ -65,7 +62,7 @@ export const estilos = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 16,
     borderTopWidth: 1,
-    borderTopColor: '#DBDBDB',
+    borderTopColor: '#262626',
   },
   textoPie: {
     fontSize: 13,
@@ -74,6 +71,6 @@ export const estilos = StyleSheet.create({
   enlace: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#0095F6',
+    color: '#00D4FF', // cian del logo
   },
 });
