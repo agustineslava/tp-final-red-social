@@ -13,6 +13,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../../config/firebase';
 import { obtenerMensajeError } from '../erroresFirebase';
+import LogoMemegram from '../../../components/LogoMemegram';
 import { estilos } from './styles';
 
 // texto + @ + texto + punto + texto, sin espacios
@@ -48,7 +49,9 @@ export default function LoginScreen({ navigation }) {
         style={estilos.formulario}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <Text style={estilos.titulo}>Red Social</Text>
+        <View style={estilos.cabecera}>
+          <LogoMemegram vertical tamanoLogo={110} tamanoTexto={48} />
+        </View>
 
         <View style={estilos.campo}>
           <Controller
