@@ -5,18 +5,8 @@ export const estilos = StyleSheet.create({
     backgroundColor: '#000000',
     borderBottomWidth: 1,
     borderBottomColor: '#262626',
-    paddingBottom: 10,
+    paddingBottom: 8,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  textoLogo: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  // Para cuando usen la imagen del logo
-  logo: {
-    width: 120,
-    height: 28,
   },
 });

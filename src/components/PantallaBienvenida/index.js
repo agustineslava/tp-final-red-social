@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import useNombreUsuario from '../../hooks/useNombreUsuario';
+import LogoMemegram from '../LogoMemegram';
 import { estilos } from './styles';
 
 // Pantalla de carga con el saludo: se muestra al abrir la app o al iniciar sesión
@@ -22,7 +23,7 @@ export default function PantallaBienvenida() {
     <View style={estilos.contenedor}>
       <StatusBar style="light" />
       <Animated.View style={[estilos.contenido, { opacity: opacidad }]}>
-        <Text style={estilos.logo}>Red Social</Text>
+        <LogoMemegram vertical tamanoLogo={130} tamanoTexto={48} />
         <Text style={estilos.saludo}>¡Bienvenido, {nombre}!</Text>
         <ActivityIndicator size="small" color="#0095F6" style={estilos.cargando} />
       </Animated.View>

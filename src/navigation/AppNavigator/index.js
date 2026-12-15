@@ -64,7 +64,7 @@ export default function AppNavigator() {
   return (
     <NavigationContainer theme={tema}>
       {/* Íconos claros con la app oscura, y oscuros en Login/Registro (fondo blanco) */}
-      <StatusBar style={usuario ? 'light' : 'dark'} />
+      <StatusBar style="light" />
       {usuario ? <MainTabs /> : <AuthStack />}
     </NavigationContainer>
   );

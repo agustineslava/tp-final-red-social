@@ -10,13 +10,8 @@ export const estilos = StyleSheet.create({
   contenido: {
     alignItems: 'center',
   },
-  logo: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    marginBottom: 12,
-  },
   saludo: {
+    marginTop: 20,
     fontSize: 20,
     color: '#A8A8A8',
   },
