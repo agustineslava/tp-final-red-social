@@ -38,6 +38,7 @@ export default function RegisterScreen({ navigation }) {
       const credencial = await createUserWithEmailAndPassword(auth, email.trim(), contrasena);
       // Firebase crea la cuenta sin nombre, así que se guarda en un segundo paso
       await updateProfile(credencial.user, { displayName: nombreUsuario.trim() });
+      await credencial.user.reload(); // avisa que el nombre ya está guardado
     } catch (error) {
       setErrorFirebase(obtenerMensajeError(error.code));
     }
