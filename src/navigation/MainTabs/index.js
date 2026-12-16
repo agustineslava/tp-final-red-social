@@ -20,7 +20,7 @@ export default function MainTabs() {
     <Tab.Navigator
             screenOptions={({ route }) => ({
         headerShown: true,
-        header: () => <BarraSuperior />,
+        header: () => <BarraSuperior mostrarSaludo={route.name === 'Home'} />,
         tabBarShowLabel: false,
         tabBarActiveTintColor: '#FFFFFF',
         tabBarInactiveTintColor: '#FFFFFF',

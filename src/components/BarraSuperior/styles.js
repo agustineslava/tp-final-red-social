@@ -9,4 +9,10 @@ export const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  saludo: {
+    marginTop: 2,
+    paddingHorizontal: 16,
+    fontSize: 14,
+    color: '#A8A8A8',
+  },
 });

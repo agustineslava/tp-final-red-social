@@ -33,8 +33,8 @@ export const estilos = StyleSheet.create({
     marginTop: 16,
     padding: 16,
     borderRadius: 15,
-    borderColor: '#ffffff',
-    borderWidth: 2,
+    borderColor: '#262626',
+    borderWidth: 1,
     backgroundColor: "#000000"
     
   },
@@ -47,14 +47,6 @@ export const estilos = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     color: '#995cfa',
-  },
-  seccionTitulo: {
-    alignSelf: 'flex-start',
-    marginTop: 28,
-    marginBottom: 8,
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#262626',
   },
   boton: {
     width: '100%',
@@ -84,12 +76,12 @@ export const estilos = StyleSheet.create({
     width: '100%',
     height: 48,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#262626',
     borderRadius: 10,
     paddingHorizontal: 14,
     fontSize: 16,
-    backgroundColor: '#F9FAFB',
-    color: '#111827',
+    backgroundColor: '#121212',
+    color: '#FFFFFF',
     marginTop: 9,
   },
   inputError: {

@@ -17,8 +17,8 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     paddingHorizontal: 14,
     borderRadius: 10,
-    backgroundColor: '#EFEFEF',
+    backgroundColor: '#121212',
     fontSize: 15,
-    color: '#262626',
+    color: '#FFFFFF',
   },
 });

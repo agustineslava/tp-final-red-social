@@ -1,7 +1,7 @@
 // Cada elemento tiene la forma que espera PostCard (la prop "publicacion"):
 // { fotoPerfil, userName, imagen, descripcion, likes, comentarios }
 // Todo hardcodeado. fotoPerfil e imagen aceptan require(...) o { uri: '...' }.
-// Para agregar más fotos: copiá el archivo a imagenes/ y sumá un objeto.
+// Para agregar más fotos: copiá el archivo a components/buscar/fotos/ y sumá un objeto.
 export const IMAGENES = [
   {
     id: '1',
@@ -150,7 +150,7 @@ export const IMAGENES = [
     {
     id: '17',
     fotoPerfil: { uri: 'https://i.pravatar.cc/100?img=9' },
-    userName: 'agus.pets',
+    userName: '@agus.pets',
     imagen: require('../../../components/buscar/fotos/img16.jpg'),
     descripcion: 'omero sinso',
     likes: 6712,
