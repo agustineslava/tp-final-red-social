@@ -3,19 +3,26 @@ import { StyleSheet } from 'react-native';
 export const estilos = StyleSheet.create({
   contenedor: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
     backgroundColor: '#FFFFFF',
+    paddingTop: 48,
   },
-  titulo: {
-    fontSize: 24,
-    fontWeight: '700',
+  buscador: {
+    height: 40,
+    marginHorizontal: 12,
+    marginBottom: 12,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    backgroundColor: '#EFEFEF',
+    fontSize: 15,
     color: '#262626',
   },
-  subtitulo: {
-    marginTop: 8,
-    fontSize: 14,
-    color: '#8E8E8E',
+  // Cada celda es cuadrada; el padding de 1 deja la separación fina entre fotos
+  celda: {
+    padding: 1,
+  },
+  imagen: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#EFEFEF', // color mientras carga
   },
 });
