@@ -12,9 +12,9 @@ export default function BarraBusqueda() {
 
 const styles = StyleSheet.create({
   buscador: {
-    height: 40,
-    marginHorizontal: 12,
-    marginBottom: 12,
+    height: 45,
+    marginHorizontal: 15,
+    marginBottom: 15,
     paddingHorizontal: 14,
     borderRadius: 10,
     backgroundColor: '#EFEFEF',

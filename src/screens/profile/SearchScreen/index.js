@@ -7,18 +7,17 @@ import { IMAGENES } from './datos';
 import { estilos } from './styles';
 
 export default function SearchScreen() {
-  // Imagen que se está previsualizando (null = ninguna)
+  // Publicación abierta (null = ninguna, Modal cerrado)
   const [seleccionada, setSeleccionada] = useState(null);
 
   return (
     <View style={estilos.contenedor}>
       <BarraBusqueda />
-      <GrillaImagenes
-        data={IMAGENES}
-        onMantener={setSeleccionada}
-        onSoltar={() => setSeleccionada(null)}
+      <GrillaImagenes data={IMAGENES} onAbrir={setSeleccionada} />
+      <VistaPreviaImagen
+        publicacion={seleccionada}
+        onCerrar={() => setSeleccionada(null)}
       />
-      <VistaPreviaImagen imagen={seleccionada} />
     </View>
   );
 }

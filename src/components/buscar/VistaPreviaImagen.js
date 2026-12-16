@@ -1,37 +1,39 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import PostCard from '../PostCard';
 
-// Vista previa flotante: se muestra mientras hay una imagen seleccionada.
-// pointerEvents="none" hace que no capture toques, así el dedo que mantiene
-// presionado sigue siendo del Pressable de la grilla y puede detectar el "soltar".
-export default function VistaPreviaImagen({ imagen }) {
-  if (!imagen) return null;
-
+// Vista previa de una publicación en un Modal.
+// Se cierra con el botón "atrás" de Android (onRequestClose) o tocando afuera de la tarjeta.
+export default function VistaPreviaImagen({ publicacion, onCerrar }) {
   return (
-    <View style={styles.fondo} pointerEvents="none">
-      <View style={styles.tarjeta}>
-        <Image source={imagen.source} style={styles.imagen} resizeMode="cover" />
+    <Modal
+      visible={!!publicacion}
+      transparent
+      animationType="fade"
+      statusBarTranslucent
+      onRequestClose={onCerrar}
+    >
+      <View style={styles.fondo}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={onCerrar} />
+        {publicacion ? (
+          <View style={styles.tarjeta}>
+            <PostCard publicacion={publicacion} />
+          </View>
+        ) : null}
       </View>
-    </View>
+    </Modal>
   );
 }
 
 const styles = StyleSheet.create({
   fondo: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center', 
+    backgroundColor: 'rgba(0,0,0,0.4)', 
   },
+
   tarjeta: {
-    justifyContent: 'center',
-    width: '85%',
-    aspectRatio: 1,
-    borderRadius: 12,
-    overflow: 'hidden',
-    backgroundColor: '#FFFFFF',
-  },
-  imagen: {
-    width: '100%',
-    height: '100%',
+    backgroundColor: '#121212',
+    paddingTop: 24,
+    borderRadius : 20,
   },
 });

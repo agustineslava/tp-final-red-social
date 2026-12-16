@@ -3,7 +3,7 @@ import ImagenGrilla from './ImagenGrilla';
 
 const COLUMNAS = 3;
 
-export default function GrillaImagenes({ data, onMantener, onSoltar }) {
+export default function GrillaImagenes({ data, onAbrir }) {
   // Ancho de pantalla / 3 = lado de cada celda cuadrada
   const { width } = useWindowDimensions();
   const lado = width / COLUMNAS;
@@ -14,12 +14,7 @@ export default function GrillaImagenes({ data, onMantener, onSoltar }) {
       keyExtractor={(item) => item.id}
       numColumns={COLUMNAS}
       renderItem={({ item }) => (
-        <ImagenGrilla
-          imagen={item}
-          lado={lado}
-          onMantener={onMantener}
-          onSoltar={onSoltar}
-        />
+        <ImagenGrilla publicacion={item} lado={lado} onAbrir={onAbrir} />
       )}
     />
   );

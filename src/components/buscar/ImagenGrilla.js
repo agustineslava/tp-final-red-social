@@ -1,17 +1,15 @@
 import { Image, Pressable, StyleSheet } from 'react-native';
 
 // Una celda cuadrada de la grilla.
-// onMantener(imagen): se llama al mantener presionado.
-// onSoltar(): se llama al soltar el dedo.
-export default function ImagenGrilla({ imagen, lado, onMantener, onSoltar }) {
+// onAbrir(publicacion): se llama al mantener presionado.
+export default function ImagenGrilla({ publicacion, lado, onAbrir }) {
   return (
     <Pressable
       style={[styles.celda, { width: lado, height: lado }]}
-      onLongPress={() => onMantener(imagen)}
+      onLongPress={() => onAbrir(publicacion)}
       delayLongPress={300}
-      onPressOut={onSoltar}
     >
-      <Image source={imagen.source} style={styles.imagen} resizeMode="cover" />
+      <Image source={publicacion.imagen} style={styles.imagen} resizeMode="cover" />
     </Pressable>
   );
 }
