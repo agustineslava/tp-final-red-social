@@ -1,3 +1,9 @@
+/**
+ * AuthStack.js
+ * Navegación para usuarios sin sesión iniciada.
+ * Define las rutas de las pantallas de Login y Registro.
+ */
+
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from '../../screens/auth/LoginScreen';
 import RegisterScreen from '../../screens/auth/RegisterScreen';

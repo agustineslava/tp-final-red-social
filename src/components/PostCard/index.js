@@ -1,15 +1,22 @@
+/**
+ * PostCard.js
+ * Componente que dibuja una publicación del feed.
+ * Muestra avatar, nombre de usuario, imagen, pie de foto
+ * y los íconos de Me gusta y Comentarios con sus cantidades.
+ */
+
 import { Image, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { estilos } from './styles';
 
-// Margen lateral de la tarjeta (tiene que coincidir con paddingHorizontal de estilos.tarjeta)
+
 const MARGEN = 12;
 
 // Tarjeta de una publicación del feed
 export default function PostCard({ publicacion }) {
   const { fotoPerfil, userName, imagen, descripcion, likes, comentarios } = publicacion;
 
-  // Ancho real de la pantalla: la foto es cuadrada y ocupa todo el ancho menos los márgenes
+
   const { width: anchoPantalla } = useWindowDimensions();
   const ladoImagen = anchoPantalla - MARGEN * 2;
 

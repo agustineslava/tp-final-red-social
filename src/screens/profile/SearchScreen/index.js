@@ -1,3 +1,9 @@
+/**
+ * SearchScreen.js
+ * Pantalla Buscar de Memegram.
+ * Muestra las imágenes de exploreData en una grilla de 3 columnas.
+ */
+
 import { useState } from 'react';
 import { View } from 'react-native';
 import BarraBusqueda from '../../../components/buscar/BarraBusqueda';

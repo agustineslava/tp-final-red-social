@@ -1,3 +1,10 @@
+/**
+ * ProfileScreen.js
+ * Pantalla de perfil del usuario.
+ * Muestra la foto de perfil, permite cambiar el nombre con updateProfile
+ * y cerrar la sesión con signOut.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,

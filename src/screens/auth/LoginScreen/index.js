@@ -1,3 +1,10 @@
+/**
+ * LoginScreen.js
+ * Pantalla de inicio de sesión de Memegram.
+ * Valida el correo y la contraseña, y autentica al usuario
+ * en Firebase con signInWithEmailAndPassword.
+ */
+
 import { useState } from 'react';
 import {
   ActivityIndicator,

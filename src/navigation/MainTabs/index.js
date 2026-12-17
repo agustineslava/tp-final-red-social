@@ -1,3 +1,9 @@
+/**
+ * MainTabs.js
+ * Barra de pestañas que se ve después de iniciar sesión.
+ * Permite moverse entre Home, Buscar y Perfil.
+ */
+
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from '../../screens/home/HomeScreen';
@@ -8,7 +14,7 @@ import BarraSuperior from '../../components/BarraSuperior';
 
 const Tab = createBottomTabNavigator();
 
-// Ícono relleno cuando la pestaña está activa y de contorno cuando no
+
 const iconos = {
   Home: { activo: 'home', inactivo: 'home-outline' },
   Buscar: { activo: 'search', inactivo: 'search-outline' },

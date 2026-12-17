@@ -1,3 +1,10 @@
+/**
+ * AppNavigator.js
+ * Navegador principal de Memegram.
+ * Según haya o no un usuario logueado en Firebase, muestra
+ * las pestañas principales (MainTabs) o el flujo de acceso (AuthStack).
+ */
+
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -63,7 +70,6 @@ export default function AppNavigator() {
 
   return (
     <NavigationContainer theme={tema}>
-      {/* Íconos claros porque toda la app es oscura */}
       <StatusBar style="light" />
       {usuario ? <MainTabs /> : <AuthStack />}
     </NavigationContainer>

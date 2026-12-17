@@ -1,3 +1,10 @@
+/**
+ * RegisterScreen.js
+ * Pantalla de registro de Memegram.
+ * Valida los datos del formulario y crea la cuenta en Firebase
+ * con createUserWithEmailAndPassword.
+ */
+
 import { useState } from 'react';
 import {
   ActivityIndicator,

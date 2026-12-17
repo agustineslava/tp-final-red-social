@@ -1,3 +1,10 @@
+/**
+ * postsData.js
+ * Datos fijos del feed de Memegram.
+ * Exporta las publicaciones (usuario, avatar, imagen, pie de foto y contadores)
+ * que se muestran en el Home.
+ */
+
 // Publicaciones hardcodeadas del feed (datos estáticos del TP)
 export const publicaciones = [
   {

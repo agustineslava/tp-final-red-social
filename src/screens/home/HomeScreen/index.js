@@ -1,3 +1,10 @@
+/**
+ * HomeScreen.js
+ * Pantalla principal de Memegram.
+ * Saluda al usuario por su displayName (o su email si no tiene)
+ * y muestra el feed de publicaciones usando PostCard.
+ */
+
 import { FlatList, View } from 'react-native';
 import PostCard from '../../../components/PostCard';
 import { publicaciones } from '../../../data/postsData';

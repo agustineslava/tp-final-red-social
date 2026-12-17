@@ -1,3 +1,9 @@
+/**
+ * erroresFirebase.js
+ * Traduce los códigos de error de Firebase Authentication
+ * a mensajes claros en español para Login y Registro.
+ */
+
 // Traduce los códigos de error de Firebase a mensajes para el usuario
 const mensajes = {
   'auth/invalid-credential': 'El correo o la contraseña son incorrectos.',
